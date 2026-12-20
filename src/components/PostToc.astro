@@ -1,0 +1,24 @@
+---
+import type { Heading } from '../lib/posts';
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="post-toc" aria-label="文章目录" data-toc>
+  <p class="toc-title"><span>目录</span><em>CONTENTS</em></p>
+  <ul class="toc-list">
+    {
+      headings.map((heading) => (
+        <li class:list={['toc-item', `toc-depth-${heading.depth}`]}>
+          <a href={`#${heading.slug}`} data-toc-link={heading.slug}>
+            {heading.text}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

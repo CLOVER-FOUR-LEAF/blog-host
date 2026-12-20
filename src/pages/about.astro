@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/pages.css';
+import { siteConfig } from '../../site.config.mjs';
+import { categories } from '../data/categories';
+import { collectTags, getPublishedPosts } from '../lib/posts';
+import CloverMark from '../components/CloverMark.astro';
+import Icon from '../components/Icon.astro';
+
+const posts = await getPublishedPosts();
+const tags = collectTags(posts);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `关于 · ${siteConfig.name}`,
+    description: `关于${siteConfig.name}和作者${siteConfig.author.name}：一个前端开发者的个人博客，记录技术、阅读与生活。`,
+    url: new URL('/about/', siteConfig.url).href,
+    inLanguage: 'zh-CN',
+    mainEntity: {
+      '@type': 'Person',
+      name: siteConfig.author.name,
+      jobTitle: siteConfig.author.role,
+      description: siteConfig.author.bio,
+      url: siteConfig.author.github,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '关于', item: new URL('/about/', siteConfig.url).href },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="关于"
+  description={`关于${siteConfig.name}和作者${siteConfig.author.name}：一个前端开发者的个人博客，记录技术、阅读与生活。`}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== Hero ============================== -->
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">关于</span>
+      </nav>
+
+      <div class="about-hero-grid">
+        <div class="about-copy">
+          <p class="eyebrow">ABOUT · 关于</p>
+          <h1 class="about-title" id="about-title">你好，我是 <span>{siteConfig.author.name}</span>。</h1>
+          <p class="about-lead">
+            一名前端开发者，也是一个喜欢散步、拍树影、读闲书的人。白天和浏览器、代码、像素打交道，晚上把脑子里多余的想法写下来。
+          </p>
+          <p class="about-text">
+            我给这个博客取名“四叶集”。四叶草在传说里代表幸运，但我觉得它更像一种提醒：美好的东西通常很小，小到需要你停下来，才看得见。所以这里写的，大多不是什么大事——一次周日下午的散步，一部看完舍不得快进的电影，一个折腾了很久才想明白的技术细节，或者某天突然想通的一个道理。
+          </p>
+          <p class="about-text">
+            如果你也在意“把一件事讲清楚”，或者只是恰好路过，希望这些文字能陪你消磨几分钟，并带走一点点什么。
+          </p>
+          <div class="about-actions">
+            <a href="/posts/" class="btn btn-primary">读读我的文章 <Icon name="arrow-right" size={18} /></a>
+            <a href={siteConfig.author.github} class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={17} /> GitHub
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="作者名片">
+          <div class="profile-card-top">
+            <span>CLOVER NOTES</span>
+            <span>EST. {siteConfig.since}</span>
+          </div>
+          <div class="profile-emblem">
+            <CloverMark variant="emblem" size={190} />
+          </div>
+          <div class="profile-name">
+            {siteConfig.author.name}
+            <span>{siteConfig.author.role}</span>
+          </div>
+          <dl class="profile-facts">
+            <div>
+              <dt>坐标</dt>
+              <dd>中国 · 一座会下雨的南方小城</dd>
+            </div>
+            <div>
+              <dt>正在做</dt>
+              <dd>写代码，也写句子</dd>
+            </div>
+            <div>
+              <dt>相信的事</dt>
+              <dd>慢慢来，比较快</dd>
+            </div>
+          </dl>
+          <span class="profile-seal" aria-hidden="true">四叶</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Stats ============================== -->
+  <section class="about-stats" aria-label="站点数据">
+    <div class="container">
+      <div class="about-stats-grid">
+        <div>
+          <strong>{String(posts.length).padStart(2, '0')}</strong>
+          <span>篇原创文章</span>
+        </div>
+        <div>
+          <strong>{String(categories.length).padStart(2, '0')}</strong>
+          <span>个长期分类</span>
+        </div>
+        <div>
+          <strong>{String(tags.length).padStart(2, '0')}</strong>
+          <span>个自由标签</span>
+        </div>
+        <div>
+          <strong>{siteConfig.since}</strong>
+          <span>开始记录于</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Now ============================== -->
+  <section class="about-section" aria-labelledby="now-title">
+    <div class="container">
+      <div class="about-grid-2">
+        <div>
+          <p class="eyebrow">NOW · 最近在做</p>
+          <h2 class="about-h2" id="now-title">此刻的生活切片</h2>
+          <p class="about-p">
+            比起一份长长的履历，我更愿意告诉你我最近在想什么、读什么、为什么事情花时间。
+            这一页会随着日子慢慢更新，就像博客本身一样。
+          </p>
+        </div>
+
+        <div class="now-list">
+          <div class="now-item">
+            <span class="now-label">正在写</span>
+            <div>
+              <h3>这个博客本身</h3>
+              <p>一边写文章，一边继续打磨这里的排版与细节，希望它像一个让人愿意多待一会儿的房间：安静、干净，有好读的字。</p>
+            </div>
+          </div>
+          <div class="now-item">
+            <span class="now-label">正在读</span>
+            <div>
+              <h3>一些关于“慢”的书</h3>
+              <p>重读《悉达多》和几本散文集，也在翻关于字体与排版的书。读得不算多，但尽量读得慢一点，让句子在脑子里多停一会儿。</p>
+            </div>
+          </div>
+          <div class="now-item">
+            <span class="now-label">正在用</span>
+            <div>
+              <h3>Astro + Markdown + Cloudflare Pages</h3>
+              <p>没有数据库，没有后端，所有页面在构建时生成成静态文件。简单、快，而且足够可靠——这也是我希望这个博客长期保持的样子。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Colophon ============================== -->
+  <section class="about-section about-section-alt" aria-labelledby="colophon-title">
+    <div class="container">
+      <p class="eyebrow">COLOPHON · 关于本站</p>
+      <h2 class="about-h2" id="colophon-title">这个小站是怎么搭起来的</h2>
+      <p class="about-p about-p-wide">
+        整个站点是一个纯静态的 Astro 项目：写文章只需要新建 Markdown 文件，提交并推送到 GitHub 之后，
+        Cloudflare Pages 会自动完成构建和发布。没有服务器要维护，也没有广告和跟踪脚本。
+      </p>
+
+      <div class="colophon-grid">
+        <div class="colophon-card">
+          <span class="colophon-no">01</span>
+          <h3>内容</h3>
+          <p>文章是 <code>src/content/posts/</code> 里的 Markdown 文件，由 Astro 内容集合在构建时校验格式、生成页面、分类页与标签页。</p>
+          <span class="colophon-tag">Markdown · Content Collections</span>
+        </div>
+        <div class="colophon-card">
+          <span class="colophon-no">02</span>
+          <h3>字体</h3>
+          <p>思源宋体、思源黑体与 Fraunces，全部通过 Fontsource 自托管并按字符集分片加载，不向第三方发送任何请求。</p>
+          <span class="colophon-tag">Noto Serif SC · Noto Sans SC · Fraunces</span>
+        </div>
+        <div class="colophon-card">
+          <span class="colophon-no">03</span>
+          <h3>托管</h3>
+          <p>构建产物是纯静态文件，托管在 Cloudflare Pages 的全球边缘网络上，推送到 <code>main</code> 分支即可自动发布。</p>
+          <span class="colophon-tag">Cloudflare Pages · GitHub Actions</span>
+        </div>
+        <div class="colophon-card">
+          <span class="colophon-no">04</span>
+          <h3>原则</h3>
+          <p>没有广告，没有跟踪脚本，没有算法推荐。只有 RSS、站点地图、清晰的文章结构，以及几段很小的原生 JavaScript。</p>
+          <span class="colophon-tag">No ads · No tracking · RSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Contact ============================== -->
+  <section class="about-contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">SAY HELLO · 打个招呼</p>
+          <h2 id="contact-title">如果你读到了这里，<br />不妨来聊两句。</h2>
+          <p>技术交流、文章纠错、推荐一本书或一部电影，都欢迎。最快的方式是在 GitHub 上找到我，或者从一篇文章的链接开始。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-light" href={siteConfig.author.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={18} /> 在 GitHub 找我
+          </a>
+          <a class="contact-rss" href="/rss.xml"><Icon name="rss" size={17} /> 用 RSS 订阅更新</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

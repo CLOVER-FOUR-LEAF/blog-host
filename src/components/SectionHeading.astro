@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  linkHref?: string;
+  linkLabel?: string;
+  id?: string;
+}
+
+const { eyebrow, title, linkHref, linkLabel = '查看全部', id } = Astro.props;
+---
+
+<div class="section-heading">
+  <div class="section-heading-copy">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="section-title" id={id}>{title}</h2>
+  </div>
+  {
+    linkHref && (
+      <a class="text-link section-heading-link" href={linkHref}>
+        {linkLabel}
+        <Icon name="arrow-right" size={17} />
+      </a>
+    )
+  }
+</div>

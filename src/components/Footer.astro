@@ -1,0 +1,69 @@
+---
+import { siteConfig } from '../../site.config.mjs';
+import { categories } from '../data/categories';
+import { getCategoryUrl } from '../lib/posts';
+import CloverMark from './CloverMark.astro';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const since = siteConfig.since;
+const copyrightYears = since === year ? `${year}` : `${since}–${year}`;
+---
+
+<footer class="site-footer">
+  <div class="footer-watermark" aria-hidden="true">
+    <CloverMark variant="plain" size={420} />
+  </div>
+
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label={`${siteConfig.name} 首页`}>
+          <CloverMark variant="plain" size={34} />
+          <span>{siteConfig.name}</span>
+        </a>
+        <p class="footer-tagline">{siteConfig.footerNote}</p>
+        <p class="footer-desc">
+          在代码与生活之间，拾起闪光的碎片。<br />
+          不追热点，只写值得反复咀嚼的小事。
+        </p>
+        <div class="footer-social">
+          <a href={siteConfig.author.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={17} /> GitHub
+          </a>
+          <a href="/rss.xml">
+            <Icon name="rss" size={17} /> RSS 订阅
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="页脚导航">
+        <h2>逛逛</h2>
+        <ul>
+          {siteConfig.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="文章分类">
+        <h2>分类</h2>
+        <ul>
+          {
+            categories.map((category) => (
+              <li>
+                <a href={getCategoryUrl(category.id)}>
+                  {category.name}
+                  <span class="footer-count">{category.index}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {copyrightYears} {siteConfig.name} · {siteConfig.author.name}. 保持好奇，慢慢生长。</p>
+      <p class="footer-tech">Built with Astro <span aria-hidden="true">·</span> Hosted on Cloudflare Pages</p>
+    </div>
+  </div>
+</footer>

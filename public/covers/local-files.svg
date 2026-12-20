@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#F4EDDD" opacity="0.13"/>
+    </pattern>
+    <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#071711" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="#153A2D"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <!-- background rings -->
+  <g fill="none" stroke="#F4EDDD" opacity="0.1">
+    <circle cx="678" cy="118" r="108" stroke-width="1.2"/>
+    <circle cx="678" cy="118" r="72" stroke-width="1.2" stroke-dasharray="3 8"/>
+  </g>
+
+  <!-- labels -->
+  <text x="56" y="54" font-family="'Courier New', Courier, monospace" font-size="13" font-weight="700" letter-spacing="2.5" fill="#E9B45C">TOOLBOX · 003</text>
+  <text x="744" y="54" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.5" fill="#F4EDDD" opacity="0.55">LOCAL-FIRST</text>
+  <path d="M56 70H132" stroke="#E9B45C" stroke-width="1.5"/>
+
+  <!-- sparkles -->
+  <g stroke="#E9B45C" stroke-width="2" stroke-linecap="round" opacity="0.9">
+    <path d="M698 72V86M691 79H705"/>
+    <path d="M110 120V132M104 126H116"/>
+  </g>
+  <circle cx="742" cy="294" r="4" fill="#E9B45C"/>
+
+  <!-- paper sheets -->
+  <g filter="url(#paperShadow)">
+    <!-- sage sheet -->
+    <g transform="translate(296 64) rotate(-6)">
+      <rect width="148" height="200" rx="10" fill="#8FBBA3"/>
+      <rect x="20" y="26" width="72" height="8" rx="4" fill="#153A2D" opacity="0.7"/>
+      <g fill="#153A2D" opacity="0.3">
+        <rect x="20" y="54" width="104" height="5" rx="2.5"/>
+        <rect x="20" y="72" width="88" height="5" rx="2.5"/>
+        <rect x="20" y="90" width="98" height="5" rx="2.5"/>
+        <rect x="20" y="108" width="60" height="5" rx="2.5"/>
+      </g>
+      <text x="20" y="172" font-family="'Courier New', Courier, monospace" font-size="11" font-weight="700" fill="#153A2D" opacity="0.75">reading.md</text>
+    </g>
+
+    <!-- amber sheet -->
+    <g transform="translate(502 92) rotate(10)">
+      <rect width="154" height="190" rx="10" fill="#E9B45C"/>
+      <path d="M154 0V34H120Z" fill="#C58F38" opacity="0.8"/>
+      <rect x="20" y="26" width="64" height="8" rx="4" fill="#153A2D" opacity="0.75"/>
+      <g fill="#153A2D" opacity="0.32">
+        <rect x="20" y="56" width="110" height="5" rx="2.5"/>
+        <rect x="20" y="74" width="86" height="5" rx="2.5"/>
+        <rect x="20" y="92" width="100" height="5" rx="2.5"/>
+        <rect x="20" y="110" width="54" height="5" rx="2.5"/>
+      </g>
+      <text x="20" y="166" font-family="'Courier New', Courier, monospace" font-size="11" font-weight="700" fill="#153A2D" opacity="0.78">draft-01.md</text>
+    </g>
+
+    <!-- cream sheet -->
+    <g transform="translate(384 74) rotate(2)">
+      <rect width="172" height="214" rx="10" fill="#F5ECDC"/>
+      <path d="M172 0V40H132Z" fill="#DCCBAE"/>
+      <rect x="22" y="28" width="78" height="8" rx="4" fill="#153A2D" opacity="0.8"/>
+      <g fill="#153A2D" opacity="0.26">
+        <rect x="22" y="58" width="124" height="5" rx="2.5"/>
+        <rect x="22" y="76" width="104" height="5" rx="2.5"/>
+        <rect x="22" y="94" width="116" height="5" rx="2.5"/>
+        <rect x="22" y="112" width="72" height="5" rx="2.5"/>
+      </g>
+      <text x="22" y="186" font-family="'Courier New', Courier, monospace" font-size="11" font-weight="700" fill="#153A2D" opacity="0.72">ideas.md</text>
+    </g>
+  </g>
+
+  <!-- folder -->
+  <ellipse cx="352" cy="398" rx="278" ry="22" fill="#071711" opacity="0.28"/>
+  <path d="M118 162H292L328 200H576A20 20 0 0 1 596 220V366A20 20 0 0 1 576 386H118A20 20 0 0 1 98 366V182A20 20 0 0 1 118 162Z" fill="#DFCFB1"/>
+  <path d="M98 228H596V370A18 18 0 0 1 578 388H116A18 18 0 0 1 98 370Z" fill="#F4EAD8"/>
+  <path d="M98 228H596" stroke="#C9B897" stroke-width="2"/>
+
+  <rect x="146" y="268" width="184" height="46" rx="9" fill="#D97745"/>
+  <text x="238" y="297" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#F8F0E1">LOCAL FIRST</text>
+  <text x="150" y="344" font-family="'Courier New', Courier, monospace" font-size="14" font-weight="700" fill="#22443A">~/notes/</text>
+  <text x="150" y="364" font-family="'Courier New', Courier, monospace" font-size="11" fill="#5B6F63">my files, my rules.</text>
+
+  <!-- small dots on folder -->
+  <g fill="#153A2D" opacity="0.25">
+    <circle cx="520" cy="342" r="4"/>
+    <circle cx="538" cy="342" r="4"/>
+    <circle cx="556" cy="342" r="4"/>
+  </g>
+
+  <!-- dashed path up to the papers -->
+  <path d="M640 326C690 300 716 252 700 194" fill="none" stroke="#F4EDDD" stroke-width="1.6" stroke-dasharray="3 8" opacity="0.5"/>
+  <path d="M692 204L700 190L708 204" fill="none" stroke="#F4EDDD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+  <!-- footer labels -->
+  <text x="56" y="430" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#F4EDDD" opacity="0.52">TXT · MD · GIT · BACKUP</text>
+  <text x="744" y="430" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#F4EDDD" opacity="0.6">NO LOCK-IN</text>
+</svg>

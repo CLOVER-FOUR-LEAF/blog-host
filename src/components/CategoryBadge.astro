@@ -1,0 +1,23 @@
+---
+import type { Category } from '../data/categories';
+import { categoryStyle } from '../data/categories';
+import { getCategoryUrl } from '../lib/posts';
+
+interface Props {
+  category: Category;
+  link?: boolean;
+  class?: string;
+}
+
+const { category, link = true, class: className } = Astro.props;
+const Tag = link ? 'a' : 'span';
+---
+
+<Tag
+  href={link ? getCategoryUrl(category.id) : undefined}
+  class:list={['cat-badge', className]}
+  data-cat
+  style={categoryStyle(category)}
+>
+  {category.name}
+</Tag>

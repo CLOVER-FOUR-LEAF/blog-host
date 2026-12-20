@@ -1,0 +1,54 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDateDot, getPostUrl, getReadingStats, getTagUrl, postCategory } from '../lib/posts';
+import { categoryStyle } from '../data/categories';
+import CategoryBadge from './CategoryBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+  index: number;
+  /** 是否渲染搜索 / 筛选用的 data 属性（文章列表页使用） */
+  filterable?: boolean;
+}
+
+const { post, index, filterable = false } = Astro.props;
+const category = postCategory(post);
+const stats = getReadingStats(post);
+const url = getPostUrl(post);
+const searchText = filterable
+  ? `${post.data.title} ${post.data.summary} ${post.data.tags.join(' ')} ${category.name} ${category.english}`.toLowerCase()
+  : undefined;
+---
+
+<article
+  class="post-row"
+  data-cat
+  style={categoryStyle(category)}
+  data-post-row={filterable ? '' : undefined}
+  data-category={filterable ? post.data.category : undefined}
+  data-search={searchText}
+>
+  <span class="post-row-index" data-row-index aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <a href={url} class="post-row-cover" tabindex="-1" aria-hidden="true">
+    <img src={post.data.cover} alt="" width="800" height="450" loading="lazy" decoding="async" />
+  </a>
+  <div class="post-row-body">
+    <div class="post-row-meta">
+      <CategoryBadge category={category} />
+      <time datetime={post.data.pubDate.toISOString()}>{formatDateDot(post.data.pubDate)}</time>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>{stats.minutes} 分钟阅读</span>
+    </div>
+    <h2 class="post-row-title">
+      <a href={url}>{post.data.title}</a>
+    </h2>
+    <p class="post-row-summary">{post.data.summary}</p>
+    <div class="post-row-foot">
+      <div class="post-row-tags">
+        {post.data.tags.map((tag) => <a href={getTagUrl(tag)} class="post-row-tag"># {tag}</a>)}
+      </div>
+      <span class="post-row-more" aria-hidden="true">阅读全文 <Icon name="arrow-right" size={16} /></span>
+    </div>
+  </div>
+</article>

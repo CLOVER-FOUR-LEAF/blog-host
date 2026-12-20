@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '../../site.config.mjs';
+import CloverMark from './CloverMark.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string, key: string): boolean {
+  if (key === 'home') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${siteConfig.name} 首页`}>
+      <CloverMark size={40} class="brand-mark" />
+      <span class="brand-text">
+        <span class="brand-name">{siteConfig.name}</span>
+        <span class="brand-sub">{siteConfig.englishName}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {
+        siteConfig.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: isActive(item.href, item.key) }]}
+            aria-current={isActive(item.href, item.key) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="切换深色模式" title="切换主题">
+        <Icon name="sun" size={18} class="icon-sun" />
+        <Icon name="moon" size={18} class="icon-moon" />
+      </button>
+      <button
+        type="button"
+        class="icon-button menu-toggle"
+        data-menu-toggle
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <Icon name="menu" size={20} class="icon-menu" />
+        <Icon name="close" size={20} class="icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
+    <div class="mobile-nav-inner">
+      <nav class="mobile-nav-links" aria-label="移动端导航">
+        {
+          siteConfig.nav.map((item, index) => (
+            <a
+              href={item.href}
+              class:list={['mobile-link', { active: isActive(item.href, item.key) }]}
+              aria-current={isActive(item.href, item.key) ? 'page' : undefined}
+            >
+              <span class="mobile-link-index">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item.label}</span>
+              <Icon name="arrow-up-right" size={19} />
+            </a>
+          ))
+        }
+      </nav>
+      <div class="mobile-nav-foot">
+        <span>{siteConfig.footerNote}</span>
+        <a href="/rss.xml">RSS 订阅</a>
+      </div>
+    </div>
+  </div>
+</header>

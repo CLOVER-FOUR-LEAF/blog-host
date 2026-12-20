@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#EAD4A9"/>
+
+  <!-- sun -->
+  <circle cx="628" cy="140" r="92" fill="none" stroke="#B85C38" stroke-width="1.2" stroke-dasharray="2 9" opacity="0.5"/>
+  <circle cx="628" cy="140" r="76" fill="#F8F0DD"/>
+  <circle cx="628" cy="140" r="60" fill="none" stroke="#D97745" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#213C35" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M488 86Q495 79 502 86Q509 79 516 86"/>
+    <path d="M528 104Q534 98 540 104Q546 98 552 104"/>
+  </g>
+
+  <!-- headline -->
+  <text x="52" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="2.5" fill="#213C35">SIDDHARTHA</text>
+  <text x="54" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" letter-spacing="1" fill="#3E5850">赫尔曼·黑塞 · 重读笔记</text>
+  <text x="55" y="180" font-family="'Courier New', Courier, monospace" font-size="11" font-weight="700" letter-spacing="3" fill="#A64E2C">THE RIVER KNOWS</text>
+
+  <!-- hills -->
+  <path d="M0 252C104 212 194 242 292 228C392 212 470 238 570 226C660 216 730 238 800 224V292H0Z" fill="#9BB09A"/>
+  <path d="M0 274C120 248 222 272 342 258C462 244 562 268 800 250V296H0Z" fill="#6F917F"/>
+
+  <!-- river -->
+  <rect x="0" y="278" width="800" height="172" fill="#4F878B"/>
+  <path d="M0 302C140 282 260 314 400 298C540 282 660 306 800 290V334C660 348 540 324 400 340C260 354 140 324 0 344Z" fill="#3F737C" opacity="0.88"/>
+  <path d="M0 366C150 346 290 380 440 364C590 348 700 370 800 358V450H0Z" fill="#2E5B68"/>
+  <path d="M0 408C140 392 280 418 430 404C580 390 700 410 800 398V450H0Z" fill="#214956"/>
+
+  <!-- sun reflection -->
+  <g stroke="#F8F0DD" stroke-linecap="round">
+    <path d="M592 292H668" stroke-width="4" opacity="0.85"/>
+    <path d="M574 308H686" stroke-width="4" opacity="0.7"/>
+    <path d="M596 326H660" stroke-width="4" opacity="0.58"/>
+    <path d="M608 346H652" stroke-width="3.5" opacity="0.46"/>
+    <path d="M616 368H644" stroke-width="3" opacity="0.34"/>
+  </g>
+
+  <!-- water highlights -->
+  <g fill="none" stroke="#EFE1C2" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <path d="M64 318C128 306 186 322 254 314"/>
+    <path d="M300 350C350 340 398 352 440 344"/>
+    <path d="M92 388C154 376 212 392 276 382"/>
+    <path d="M462 396C520 386 574 398 634 388"/>
+    <path d="M680 344C712 338 742 346 772 340"/>
+    <path d="M118 430C172 422 220 432 270 424"/>
+  </g>
+
+  <!-- little boat -->
+  <g>
+    <path d="M402 238L354 342" stroke="#1D3B35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M318 310H420L446 311C420 324 352 326 318 310Z" fill="#EFE1C2" opacity="0.28"/>
+    <path d="M366 310C366 294 372 280 386 276C398 273 407 283 409 296L413 312Z" fill="#1D3B35"/>
+    <circle cx="389" cy="265" r="9.5" fill="#1D3B35"/>
+    <path d="M402 282C414 284 424 290 432 298" fill="none" stroke="#1D3B35" stroke-width="7" stroke-linecap="round"/>
+    <path d="M314 308C348 322 412 324 458 306L442 330C404 344 346 342 322 328Z" fill="#1D3B35"/>
+    <path d="M326 314C356 324 408 324 444 312" fill="none" stroke="#E9B45C" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M330 342C366 350 408 350 442 338" fill="none" stroke="#1D3B35" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+    <ellipse cx="388" cy="376" rx="56" ry="5" fill="#1D3B35" opacity="0.16"/>
+  </g>
+
+  <!-- foreground reeds -->
+  <g fill="none" stroke="#1D3B35" stroke-linecap="round">
+    <path d="M-4 452C18 410 26 380 22 344" stroke-width="4"/>
+    <path d="M20 452C38 420 52 396 60 372" stroke-width="3.5"/>
+    <path d="M42 452C54 430 66 414 80 402" stroke-width="3"/>
+    <path d="M2 416C16 398 22 376 24 358" stroke-width="3" opacity="0.8"/>
+  </g>
+  <g fill="#6B4A32">
+    <ellipse cx="22" cy="338" rx="6" ry="17" transform="rotate(-8 22 338)"/>
+    <ellipse cx="61" cy="366" rx="5.5" ry="15" transform="rotate(14 61 366)"/>
+    <ellipse cx="82" cy="398" rx="5" ry="12" transform="rotate(28 82 398)"/>
+  </g>
+
+  <!-- footer labels -->
+  <text x="750" y="432" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.2" fill="#EFE1C2" opacity="0.7">CLOVER NOTES · READING / 007</text>
+  <text x="750" y="58" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.6" fill="#213C35" opacity="0.55">READ AGAIN</text>
+</svg>

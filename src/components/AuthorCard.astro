@@ -1,0 +1,22 @@
+---
+import { siteConfig } from '../../site.config.mjs';
+import CloverMark from './CloverMark.astro';
+import Icon from './Icon.astro';
+---
+
+<aside class="author-card" aria-label="关于作者">
+  <div class="author-avatar">
+    <CloverMark size={68} />
+  </div>
+  <div class="author-body">
+    <p class="eyebrow">ABOUT THE AUTHOR · 关于作者</p>
+    <p class="author-name">{siteConfig.author.name}<span>{siteConfig.author.role}</span></p>
+    <p class="author-bio">{siteConfig.author.bio}</p>
+  </div>
+  <div class="author-links">
+    <a class="text-link" href="/about/">更多关于我 <Icon name="arrow-up-right" size={16} /></a>
+    <a class="author-github" href={siteConfig.author.github} target="_blank" rel="noopener noreferrer">
+      <Icon name="github" size={16} /> GitHub
+    </a>
+  </div>
+</aside>

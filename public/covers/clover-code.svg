@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#F4EDDD" opacity="0.16"/>
+    </pattern>
+    <g id="leaf">
+      <path d="M0 0 C -46 -30 -72 -86 -34 -108 C -12 -121 4 -105 0 -84 C 4 -105 20 -121 42 -108 C 80 -86 54 -30 0 0 Z"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="450" fill="#173F30"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <!-- editorial grid -->
+  <g stroke="#F4EDDD" stroke-width="1" opacity="0.07">
+    <path d="M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450"/>
+    <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/>
+  </g>
+
+  <!-- oversized code braces -->
+  <text x="44" y="296" font-family="'Courier New', Courier, monospace" font-size="176" font-weight="700" fill="#F4EDDD" fill-opacity="0.06" stroke="#F4EDDD" stroke-opacity="0.3" stroke-width="1.5">{ }</text>
+
+  <!-- orbit -->
+  <circle cx="536" cy="212" r="150" fill="none" stroke="#F4EDDD" stroke-width="1.2" stroke-dasharray="3 10" opacity="0.4"/>
+  <circle cx="536" cy="212" r="118" fill="none" stroke="#F4EDDD" stroke-width="1" opacity="0.14"/>
+  <path d="M536 44V64M536 360V380M368 212H388M684 212H704" stroke="#F4EDDD" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- four-leaf clover -->
+  <g transform="translate(536 198) scale(1.08)">
+    <path d="M0 0 C -10 58 14 102 2 146" fill="none" stroke="#F4EDDD" stroke-width="5" stroke-linecap="round"/>
+    <use href="#leaf" fill="#E38652" transform="rotate(90)"/>
+    <use href="#leaf" fill="#F3EAD7" transform="rotate(180)"/>
+    <use href="#leaf" fill="#F3EAD7" transform="rotate(270)"/>
+    <use href="#leaf" fill="#F3EAD7"/>
+    <g fill="none" stroke="#173F30" stroke-width="2" opacity="0.28" stroke-linecap="round">
+      <path d="M0 -16V-76M0 -40L-22 -58M0 -40L22 -58"/>
+    </g>
+    <g fill="none" stroke="#173F30" stroke-width="2" opacity="0.3" stroke-linecap="round" transform="rotate(180)">
+      <path d="M0 -16V-76M0 -40L-22 -58M0 -40L22 -58"/>
+    </g>
+    <g fill="none" stroke="#173F30" stroke-width="2" opacity="0.3" stroke-linecap="round" transform="rotate(270)">
+      <path d="M0 -16V-76M0 -40L-22 -58M0 -40L22 -58"/>
+    </g>
+    <g fill="none" stroke="#7A3A22" stroke-width="2" opacity="0.38" stroke-linecap="round" transform="rotate(90)">
+      <path d="M0 -16V-76M0 -40L-22 -58M0 -40L22 -58"/>
+    </g>
+    <circle r="13" fill="#173F30" stroke="#F4EDDD" stroke-width="4"/>
+    <circle r="3.5" fill="#E9B45C"/>
+  </g>
+
+  <!-- floating build tag -->
+  <g transform="rotate(-4 360 338)">
+    <rect x="288" y="322" width="142" height="34" rx="9" fill="#E9B45C"/>
+    <text x="359" y="344" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" font-weight="700" fill="#173F30">npm run build</text>
+  </g>
+
+  <!-- sparkles -->
+  <g stroke="#E9B45C" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+    <path d="M322 106V122M314 114H330"/>
+    <path d="M690 102V114M684 108H696"/>
+    <path d="M712 330V344M705 337H719"/>
+  </g>
+  <circle cx="284" cy="248" r="4" fill="#F4EDDD" opacity="0.55"/>
+  <circle cx="724" cy="238" r="3" fill="#E9B45C"/>
+
+  <!-- labels -->
+  <text x="54" y="56" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#E9B45C">CLOVER NOTES</text>
+  <text x="746" y="56" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="12" fill="#F4EDDD" opacity="0.6">VOL. 01 / 2026</text>
+  <path d="M54 72H150" stroke="#E9B45C" stroke-width="1.5"/>
+  <text x="54" y="400" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#F4EDDD" opacity="0.82">BUILD A QUIET CORNER</text>
+  <text x="54" y="422" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#F4EDDD" opacity="0.5">ASTRO · MARKDOWN · CLOUDFLARE</text>
+  <text x="746" y="422" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#F4EDDD" opacity="0.45">001 / TECH</text>
+</svg>

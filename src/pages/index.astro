@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/home.css';
+import { siteConfig } from '../../site.config.mjs';
+import { categories, categoryStyle } from '../data/categories';
+import {
+  collectTags,
+  countByCategory,
+  formatDateDot,
+  getCategoryUrl,
+  getPostUrl,
+  getPublishedPosts,
+  getReadingStats,
+} from '../lib/posts';
+import SectionHeading from '../components/SectionHeading.astro';
+import PostCard from '../components/PostCard.astro';
+import Icon from '../components/Icon.astro';
+import CloverMark from '../components/CloverMark.astro';
+
+const posts = await getPublishedPosts();
+const latestPost = posts[0];
+const latestStats = getReadingStats(latestPost);
+const tags = collectTags(posts);
+const counts = countByCategory(posts);
+
+let featured = posts
+  .filter((post) => post.data.featured)
+  .sort(
+    (a, b) =>
+      (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99) ||
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  )
+  .slice(0, 3);
+
+// 精选不足 3 篇时，按时间补足，保证版面完整
+if (featured.length < 3) {
+  const extra = posts.filter((post) => !featured.some((item) => item.id === post.id));
+  featured = [...featured, ...extra.slice(0, 3 - featured.length)];
+}
+
+const [primaryFeatured, ...sideFeatured] = featured;
+const featuredIds = new Set(featured.map((post) => post.id));
+const latestPosts = posts.filter((post) => !featuredIds.has(post.id)).slice(0, siteConfig.latestCount);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    alternateName: siteConfig.englishName,
+    url: `${siteConfig.url}/`,
+    description: siteConfig.description,
+    inLanguage: 'zh-CN',
+    author: {
+      '@type': 'Person',
+      name: siteConfig.author.name,
+      url: siteConfig.author.github,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: siteConfig.name,
+    url: `${siteConfig.url}/`,
+    description: siteConfig.description,
+    blogPost: posts.slice(0, 5).map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: new URL(getPostUrl(post), siteConfig.url).href,
+      datePublished: post.data.pubDate.toISOString(),
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.title} description={siteConfig.description} jsonLd={jsonLd}>
+  <!-- ============================== Hero ============================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">VOL. 01 · 记录思考与生活</p>
+        <h1 class="hero-title" id="hero-title">
+          在代码与生活之间，<br />
+          拾起<span class="hero-highlight"
+            >闪光<svg class="hero-underline" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 12C48 4 118 4 196 10"></path>
+            </svg></span
+          >的碎片。
+        </h1>
+        <p class="hero-lead">
+          这里收集关于前端技术、阅读观影与日常生活的认真思考。<br class="hide-sm" />
+          不追热点，只写那些值得反复咀嚼的小事。
+        </p>
+        <div class="hero-actions">
+          <a href="/posts/" class="btn btn-primary">开始阅读 <Icon name="arrow-right" size={18} /></a>
+          <a href="/about/" class="btn btn-outline">认识作者 <Icon name="arrow-up-right" size={16} /></a>
+        </div>
+        <dl class="hero-stats" aria-label="站点数据">
+          <div>
+            <dt>文章</dt>
+            <dd>{String(posts.length).padStart(2, '0')}</dd>
+          </div>
+          <div>
+            <dt>分类</dt>
+            <dd>{String(categories.length).padStart(2, '0')}</dd>
+          </div>
+          <div>
+            <dt>标签</dt>
+            <dd>{String(tags.length).padStart(2, '0')}</dd>
+          </div>
+          <div>
+            <dt>最近更新</dt>
+            <dd class="hero-stats-date">{formatDateDot(latestPost.data.pubDate).slice(5)}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-label="四叶集本期封面与最新文章">
+        <div class="hero-issue">
+          <div class="issue-top">
+            <span>CLOVER NOTES</span>
+            <span>ISSUE 01 · 2026</span>
+          </div>
+          <div class="issue-orbit" aria-hidden="true"></div>
+          <div class="issue-clover" aria-hidden="true">
+            <CloverMark variant="emblem" size={250} />
+          </div>
+          <div class="issue-bottom">
+            <p class="issue-quote">Slow down,<br /><em>notice more.</em></p>
+            <span class="issue-cn">慢慢来，比较快</span>
+          </div>
+        </div>
+
+        <div class="hero-stamp" aria-hidden="true">
+          <span class="stamp-center">四叶</span>
+          <span class="stamp-sub">EST. 2026</span>
+        </div>
+
+        <a class="hero-note" href={getPostUrl(latestPost)}>
+          <span class="note-label">FRESH OFF THE PRESS</span>
+          <span class="note-title">{latestPost.data.title}</span>
+          <span class="note-meta">{formatDateDot(latestPost.data.pubDate)} · {latestStats.minutes} 分钟阅读</span>
+          <span class="note-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={17} /></span>
+        </a>
+
+        <span class="hero-doodle hero-doodle-1" aria-hidden="true">+</span>
+        <span class="hero-doodle hero-doodle-2" aria-hidden="true">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Topics ============================== -->
+  <section class="topics" aria-label="按分类浏览">
+    <div class="container">
+      <div class="topics-grid">
+        {
+          categories.map((category) => (
+            <a
+              href={getCategoryUrl(category.id)}
+              class="topic-card"
+              data-cat
+              style={categoryStyle(category)}
+            >
+              <span class="topic-head">
+                <span class="topic-index">{category.index}</span>
+                <span class="topic-arrow" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={15} />
+                </span>
+              </span>
+              <span class="topic-name">{category.name}</span>
+              <span class="topic-en">{category.english}</span>
+              <span class="topic-meta">{counts[category.id]} 篇文章</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Featured ============================== -->
+  <section class="featured" aria-labelledby="featured-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="EDITOR'S PICKS · 编者精选"
+        title="值得先读的几篇"
+        linkHref="/posts/"
+        linkLabel="查看全部文章"
+        id="featured-title"
+      />
+      <div class="featured-grid">
+        {primaryFeatured && <PostCard post={primaryFeatured} variant="feature" eager />}
+        <div class="featured-side">
+          {sideFeatured.map((post) => <PostCard post={post} variant="note" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Latest ============================== -->
+  <section class="latest" aria-labelledby="latest-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="LATEST STORIES · 最新更新"
+        title="最近写下的文字"
+        linkHref="/posts/"
+        linkLabel="浏览全部文章"
+        id="latest-title"
+      />
+      <div class="latest-grid">
+        {latestPosts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Manifesto ============================== -->
+  <section class="manifesto" aria-labelledby="manifesto-title">
+    <div class="container">
+      <div class="manifesto-panel">
+        <div class="manifesto-copy">
+          <p class="eyebrow">WHY I WRITE · 为什么写作</p>
+          <p class="manifesto-quote" id="manifesto-title">
+            不追热点，不凑热闹；<br />
+            只把值得记住的事，<em>认真写下来。</em>
+          </p>
+          <p class="manifesto-sub">
+            如果这些文字恰好也给了你一点启发，欢迎从一篇文章、一个标签，或者一句问候开始。
+            这里没有算法推荐，只有一个人慢慢写下的东西。
+          </p>
+        </div>
+        <div class="manifesto-side">
+          <CloverMark variant="emblem" size={86} />
+          <div class="manifesto-actions">
+            <a href="/about/" class="btn btn-light">关于作者与本站 <Icon name="arrow-right" size={17} /></a>
+            <a href="/rss.xml" class="manifesto-rss"><Icon name="rss" size={16} /> 订阅 RSS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages.css';
+import { siteConfig } from '../../../site.config.mjs';
+import { collectTags, getPublishedPosts, getTagUrl, type Post } from '../../lib/posts';
+import PageIntro from '../../components/PageIntro.astro';
+import PostRow from '../../components/PostRow.astro';
+import Icon from '../../components/Icon.astro';
+import CloverMark from '../../components/CloverMark.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = collectTags(posts);
+  return tags.map((tag) => ({
+    params: { tag: tag.name },
+    props: {
+      tag: tag.name,
+      tagPosts: tag.posts,
+      otherTags: tags.filter((item) => item.name !== tag.name).slice(0, 8).map((item) => item.name),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  tagPosts: Post[];
+  otherTags: string[];
+}
+
+const { tag, tagPosts, otherTags } = Astro.props;
+const tagURL = new URL(getTagUrl(tag), siteConfig.url).href;
+const description = `四叶集中关于「${tag}」的文章，共 ${tagPosts.length} 篇。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `# ${tag} · ${siteConfig.name}`,
+    description,
+    url: tagURL,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: `${siteConfig.url}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '标签', item: new URL('/tags/', siteConfig.url).href },
+      { '@type': 'ListItem', position: 3, name: `# ${tag}`, item: tagURL },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`# ${tag} · 标签`} description={description} jsonLd={jsonLd}>
+  <PageIntro
+    eyebrow="TAG · 标签"
+    title={`# ${tag}`}
+    description={`关于「${tag}」的文章，共 ${tagPosts.length} 篇。同一个关键词下，是不同时间留下的思考碎片。`}
+    crumb={`# ${tag}`}
+  >
+    <div class="page-intro-meta">
+      <span class="count-pill"><strong>{String(tagPosts.length).padStart(2, '0')}</strong> 篇文章</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>按发布时间倒序排列</span>
+    </div>
+  </PageIntro>
+
+  <section class="taxonomy-section" aria-label={`标签 ${tag} 下的文章`}>
+    <div class="container">
+      {
+        tagPosts.length > 0 ? (
+          <div class="post-list">
+            {tagPosts.map((post, index) => <PostRow post={post} index={index} />)}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <CloverMark size={54} />
+            <strong>这个标签下暂时没有文章</strong>
+            <p>换一个标签，或者回到标签云看看。</p>
+            <a class="btn btn-outline" href="/tags/">返回标签云</a>
+          </div>
+        )
+      }
+
+      {
+        otherTags.length > 0 && (
+          <div class="taxonomy-switch">
+            <span class="taxonomy-switch-label">其他标签</span>
+            <div class="taxonomy-switch-list">
+              {otherTags.map((item) => <a href={getTagUrl(item)} class="switch-pill">{item}</a>)}
+            </div>
+            <a class="text-link" href="/tags/">全部标签 <Icon name="arrow-right" size={16} /></a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

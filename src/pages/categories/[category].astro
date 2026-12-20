@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages.css';
+import { siteConfig } from '../../../site.config.mjs';
+import { categories, categoryStyle, type Category } from '../../data/categories';
+import { getCategoryUrl, getPublishedPosts, type Post } from '../../lib/posts';
+import PageIntro from '../../components/PageIntro.astro';
+import PostRow from '../../components/PostRow.astro';
+import Icon from '../../components/Icon.astro';
+import CloverMark from '../../components/CloverMark.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return categories.map((category) => ({
+    params: { category: category.id },
+    props: {
+      category,
+      categoryPosts: posts.filter((post) => post.data.category === category.id),
+    },
+  }));
+}
+
+interface Props {
+  category: Category;
+  categoryPosts: Post[];
+}
+
+const { category, categoryPosts } = Astro.props;
+const otherCategories = categories.filter((item) => item.id !== category.id);
+const categoryURL = new URL(getCategoryUrl(category.id), siteConfig.url).href;
+const description = `${category.name}：${category.tagline}。${category.description}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${category.name} · ${siteConfig.name}`,
+    description,
+    url: categoryURL,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: `${siteConfig.url}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '分类', item: new URL('/categories/', siteConfig.url).href },
+      { '@type': 'ListItem', position: 3, name: category.name, item: categoryURL },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${category.name} · 分类`} description={description} jsonLd={jsonLd}>
+  <div data-cat style={categoryStyle(category)}>
+    <PageIntro
+      eyebrow={`CATEGORY ${category.index} · ${category.english}`}
+      title={category.name}
+      description={`${category.tagline}。${category.description}`}
+      crumb={category.name}
+    >
+      <div class="page-intro-meta">
+        <span class="count-pill"><strong>{String(categoryPosts.length).padStart(2, '0')}</strong> 篇文章</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>按发布时间倒序排列</span>
+      </div>
+    </PageIntro>
+
+    <section class="taxonomy-section" aria-label={`${category.name}分类下的文章`}>
+      <div class="container">
+        {
+          categoryPosts.length > 0 ? (
+            <div class="post-list">
+              {categoryPosts.map((post, index) => <PostRow post={post} index={index} />)}
+            </div>
+          ) : (
+            <div class="empty-state">
+              <CloverMark size={54} />
+              <strong>这个分类还在等第一篇文章</strong>
+              <p>抽屉已经准备好了，文字还在路上。先去看看其他分类吧。</p>
+              <a class="btn btn-outline" href="/posts/">浏览全部文章</a>
+            </div>
+          )
+        }
+
+        <div class="taxonomy-switch">
+          <span class="taxonomy-switch-label">其他分类</span>
+          <div class="taxonomy-switch-list">
+            {
+              otherCategories.map((item) => (
+                <a
+                  href={getCategoryUrl(item.id)}
+                  class="switch-pill"
+                  data-cat
+                  style={categoryStyle(item)}
+                >
+                  {item.name}
+                </a>
+              ))
+            }
+          </div>
+          <a class="text-link" href="/categories/">全部分类 <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

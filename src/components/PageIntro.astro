@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  /** 面包屑的最后一项，默认使用 title */
+  crumb?: string;
+  class?: string;
+}
+
+const { eyebrow, title, description, crumb = title, class: className = '' } = Astro.props;
+---
+
+<section class:list={['page-intro', className]}>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">{crumb}</span>
+    </nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="page-title">{title}</h1>
+    {description && <p class="page-desc">{description}</p>}
+    <slot />
+  </div>
+</section>

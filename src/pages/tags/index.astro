@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages.css';
+import { siteConfig } from '../../../site.config.mjs';
+import { collectTags, getPublishedPosts, getTagUrl } from '../../lib/posts';
+import PageIntro from '../../components/PageIntro.astro';
+import Icon from '../../components/Icon.astro';
+
+const posts = await getPublishedPosts();
+const tags = collectTags(posts);
+
+function sizeClass(count: number): 'lg' | 'md' | 'sm' {
+  if (count >= 3) return 'lg';
+  if (count === 2) return 'md';
+  return 'sm';
+}
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `标签 · ${siteConfig.name}`,
+    description: '四叶集的全部文章标签，沿着关键词找到你感兴趣的内容。',
+    url: new URL('/tags/', siteConfig.url).href,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: `${siteConfig.url}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '标签', item: new URL('/tags/', siteConfig.url).href },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="标签"
+  description="四叶集的全部文章标签，沿着关键词找到你感兴趣的内容：前端、排版、阅读、电影、生活、写作……"
+  jsonLd={jsonLd}
+>
+  <PageIntro
+    eyebrow="TAGS · 标签云"
+    title="沿着关键词，找到同频的文字"
+    description="有些话题不适合放进固定的抽屉，就用标签随手标记。字号越大，说明写得越多。"
+    crumb="标签"
+  >
+    <div class="page-intro-meta">
+      <span class="count-pill"><strong>{String(tags.length).padStart(2, '0')}</strong> 个标签</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>点击任意标签查看对应文章</span>
+    </div>
+  </PageIntro>
+
+  <section class="taxonomy-section" aria-label="全部标签">
+    <div class="container">
+      <div class="tag-cloud">
+        {
+          tags.map((tag) => (
+            <a href={getTagUrl(tag.name)} class="cloud-tag" data-size={sizeClass(tag.count)}>
+              <span class="cloud-hash" aria-hidden="true">#</span>
+              <span class="cloud-name">{tag.name}</span>
+              <span class="cloud-count" aria-label={`${tag.count} 篇文章`}>{String(tag.count).padStart(2, '0')}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <p class="taxonomy-note">标签会随文章自动生成，不需要手动维护。</p>
+
+      <div class="taxonomy-more">
+        <a class="text-link" href="/posts/">浏览全部文章 <Icon name="arrow-right" size={17} /></a>
+        <a class="text-link" href="/categories/">按分类浏览 <Icon name="arrow-right" size={17} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

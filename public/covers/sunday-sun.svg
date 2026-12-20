@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D9A4"/>
+      <stop offset="0.62" stop-color="#F0AE73"/>
+      <stop offset="1" stop-color="#E88D5C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="552" cy="158" r="104" fill="none" stroke="#D95F35" stroke-width="1.2" stroke-dasharray="2 9" opacity="0.5"/>
+  <circle cx="552" cy="158" r="86" fill="#D95F35"/>
+  <circle cx="552" cy="158" r="72" fill="none" stroke="#F7D9A4" stroke-width="1" opacity="0.35"/>
+
+  <!-- thin clouds -->
+  <g stroke="#F9E7C8" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <path d="M436 92H500"/>
+    <path d="M462 108H536"/>
+    <path d="M640 116H706"/>
+    <path d="M678 132H732"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#243F34" stroke-width="2" stroke-linecap="round" opacity="0.75">
+    <path d="M396 78Q404 70 412 78Q420 70 428 78"/>
+    <path d="M432 98Q438 92 444 98Q450 92 456 98"/>
+    <path d="M360 104Q366 98 372 104Q378 98 384 104"/>
+  </g>
+
+  <!-- headline -->
+  <text x="54" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" letter-spacing="1" fill="#223E34">SUNDAY,</text>
+  <text x="54" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-style="italic" fill="#223E34">4 P.M.</text>
+  <text x="56" y="222" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" letter-spacing="1" fill="#223E34" opacity="0.85">周日下午四点，城市慢了下来</text>
+  <path d="M56 240H138" stroke="#223E34" stroke-width="1.6" opacity="0.65"/>
+
+  <!-- far skyline -->
+  <path d="M0 322V298H64V278H114V302H168V284H224V306H286V288H338V310H398V292H456V316H536V288H596V306H656V282H716V300H800V322Z" fill="#A5523A" opacity="0.9"/>
+
+  <!-- middle skyline -->
+  <path d="M0 358V328H62V312H130V334H194V318H260V340H334V322H408V346H486V326H562V348H638V320H706V336H800V358Z" fill="#6F4032"/>
+  <g fill="#F4C687" opacity="0.55">
+    <rect x="74" y="336" width="8" height="10"/>
+    <rect x="210" y="344" width="8" height="10"/>
+    <rect x="500" y="344" width="8" height="10"/>
+    <rect x="652" y="338" width="8" height="10"/>
+  </g>
+
+  <!-- front rooftops -->
+  <path d="M0 402V358H80V340H160V362H240V348H320V368H410V352H500V370H590V350H680V366H760V352H800V402Z" fill="#1E3A31"/>
+  <g fill="#F7D9A4" opacity="0.85">
+    <rect x="94" y="352" width="7" height="9" rx="1"/>
+    <rect x="112" y="352" width="7" height="9" rx="1"/>
+    <rect x="190" y="374" width="7" height="9" rx="1"/>
+    <rect x="258" y="360" width="7" height="9" rx="1"/>
+    <rect x="276" y="360" width="7" height="9" rx="1"/>
+    <rect x="426" y="364" width="7" height="9" rx="1"/>
+    <rect x="444" y="364" width="7" height="9" rx="1"/>
+    <rect x="606" y="362" width="7" height="9" rx="1"/>
+    <rect x="624" y="362" width="7" height="9" rx="1"/>
+    <rect x="696" y="378" width="7" height="9" rx="1"/>
+  </g>
+
+  <!-- river -->
+  <rect x="0" y="402" width="800" height="48" fill="#E9C38B"/>
+  <path d="M0 402H800" stroke="#1E3A31" stroke-width="2" opacity="0.65"/>
+  <g stroke-linecap="round">
+    <path d="M500 411H604" stroke="#D95F35" stroke-width="5"/>
+    <path d="M476 422H628" stroke="#D95F35" stroke-width="4" opacity="0.7"/>
+    <path d="M520 434H584" stroke="#D95F35" stroke-width="4" opacity="0.55"/>
+    <path d="M120 416H236" stroke="#F7E7CB" stroke-width="2.5" opacity="0.85"/>
+    <path d="M170 428H250" stroke="#F7E7CB" stroke-width="2" opacity="0.65"/>
+    <path d="M688 420H758" stroke="#F7E7CB" stroke-width="2.5" opacity="0.75"/>
+    <path d="M704 434H748" stroke="#F7E7CB" stroke-width="2" opacity="0.55"/>
+  </g>
+
+  <!-- footer labels -->
+  <text x="54" y="432" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.2" fill="#223E34" opacity="0.72">CLOVER NOTES · LIFE / 004</text>
+  <text x="746" y="64" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.5" fill="#223E34" opacity="0.6">TAKE A WALK</text>
+</svg>

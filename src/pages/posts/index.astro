@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages.css';
+import { siteConfig } from '../../../site.config.mjs';
+import { categories, categoryStyle } from '../../data/categories';
+import { countByCategory, getPublishedPosts } from '../../lib/posts';
+import PageIntro from '../../components/PageIntro.astro';
+import PostRow from '../../components/PostRow.astro';
+import Icon from '../../components/Icon.astro';
+import CloverMark from '../../components/CloverMark.astro';
+
+const posts = await getPublishedPosts();
+const counts = countByCategory(posts);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `所有文章 · ${siteConfig.name}`,
+    description: '四叶集全部文章列表，支持按关键词搜索与按分类筛选。',
+    url: new URL('/posts/', siteConfig.url).href,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: `${siteConfig.url}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '文章', item: new URL('/posts/', siteConfig.url).href },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="所有文章"
+  description="四叶集的全部文章：前端技术、阅读观影、生活随笔与思维方法。支持关键词搜索与分类筛选。"
+  jsonLd={jsonLd}
+>
+  <PageIntro
+    eyebrow="ALL STORIES · 文章列表"
+    title="所有文章"
+    description="按时间倒序排列，都是认真写过的东西。可以用关键词搜索，也可以按分类慢慢翻。"
+    crumb="文章"
+  />
+
+  <section class="explorer" data-post-explorer aria-label="文章列表与筛选">
+    <div class="container">
+      <div class="explorer-toolbar">
+        <div class="explorer-top">
+          <label class="search-field">
+            <span class="sr-only">搜索文章</span>
+            <Icon name="search" size={18} />
+            <input
+              type="search"
+              placeholder="搜索标题、摘要或标签…"
+              data-post-search
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <p class="explorer-status" data-post-status aria-live="polite">共 {posts.length} 篇文章</p>
+        </div>
+
+        <div class="explorer-filters" role="group" aria-label="按分类筛选">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+            全部 <span class="filter-count">{posts.length}</span>
+          </button>
+          {
+            categories.map((category) => (
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter={category.id}
+                data-cat
+                style={categoryStyle(category)}
+                aria-pressed="false"
+              >
+                {category.name} <span class="filter-count">{counts[category.id]}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="post-list" data-post-list>
+        {posts.map((post, index) => <PostRow post={post} index={index} filterable />)}
+      </div>
+
+      <div class="empty-state" data-post-empty hidden>
+        <CloverMark size={54} />
+        <strong>没有找到匹配的文章</strong>
+        <p>换一个关键词，或者回到全部分类看看。也许下一篇就在那里等你。</p>
+        <button type="button" class="btn btn-outline" data-post-reset>清空筛选</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

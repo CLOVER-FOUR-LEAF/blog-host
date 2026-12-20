@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages.css';
+import { siteConfig } from '../../../site.config.mjs';
+import { categories, categoryStyle } from '../../data/categories';
+import { getCategoryUrl, getPublishedPosts } from '../../lib/posts';
+import PageIntro from '../../components/PageIntro.astro';
+import Icon from '../../components/Icon.astro';
+import CloverMark from '../../components/CloverMark.astro';
+
+const posts = await getPublishedPosts();
+const groups = categories.map((category) => ({
+  category,
+  posts: posts.filter((post) => post.data.category === category.id),
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `分类 · ${siteConfig.name}`,
+    description: '四叶集的四个文章分类：技术手记、生活随笔、阅读观影、思维方法。',
+    url: new URL('/categories/', siteConfig.url).href,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: `${siteConfig.url}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: '分类', item: new URL('/categories/', siteConfig.url).href },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="分类"
+  description="四叶集的四个文章分类：技术手记、生活随笔、阅读观影、思维方法。挑一个感兴趣的分类，慢慢读。"
+  jsonLd={jsonLd}
+>
+  <PageIntro
+    eyebrow="CATEGORIES · 分类"
+    title="四个抽屉，装下不同的念头"
+    description="把文章按主题收进四个抽屉里。每一个分类都有自己的颜色和脾气，挑一个你感兴趣的打开看看。"
+    crumb="分类"
+  />
+
+  <section class="taxonomy-section" aria-label="全部分类">
+    <div class="container">
+      <div class="category-grid">
+        {
+          groups.map(({ category, posts: categoryPosts }) => {
+            const newest = categoryPosts[0];
+            return (
+              <a
+                href={getCategoryUrl(category.id)}
+                class="category-card"
+                data-cat
+                style={categoryStyle(category)}
+              >
+                <div class="category-card-top">
+                  <span class="category-card-index">{category.index} / {category.english}</span>
+                  <span class="category-card-en">{categoryPosts.length} STORIES</span>
+                </div>
+
+                <div class="category-card-main">
+                  <h2 class="category-card-name">{category.name}</h2>
+                  <p class="category-card-tagline">{category.tagline}</p>
+                  <p class="category-card-desc">{category.description}</p>
+                </div>
+
+                <p class="category-card-latest">
+                  <span>最新</span>
+                  {newest ? newest.data.title : '这个抽屉还在等第一篇文章'}
+                </p>
+
+                <div class="category-card-foot">
+                  <span class="category-card-count">
+                    <strong>{String(categoryPosts.length).padStart(2, '0')}</strong>
+                    <span>篇文章</span>
+                  </span>
+                  <span class="category-card-arrow" aria-hidden="true">
+                    <Icon name="arrow-right" size={18} />
+                  </span>
+                </div>
+
+                <span class="category-card-watermark" aria-hidden="true">
+                  <CloverMark variant="plain" size={190} />
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <div class="taxonomy-more">
+        <a class="text-link" href="/posts/">浏览全部文章 <Icon name="arrow-right" size={17} /></a>
+        <a class="text-link" href="/tags/">看看标签云 <Icon name="arrow-right" size={17} /></a>
+        <a class="text-link" href="/about/">关于作者与本站 <Icon name="arrow-right" size={17} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDateDot, getPostUrl, getReadingStats, postCategory } from '../lib/posts';
+import { categoryStyle } from '../data/categories';
+import CategoryBadge from './CategoryBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+  /** default: 普通卡片；feature: 首页头条大卡；note: 无封面的浅色便签卡 */
+  variant?: 'default' | 'feature' | 'note';
+  eager?: boolean;
+}
+
+const { post, variant = 'default', eager = false } = Astro.props;
+const category = postCategory(post);
+const stats = getReadingStats(post);
+const url = getPostUrl(post);
+---
+
+<article class:list={['post-card', variant !== 'default' && variant]} data-cat style={categoryStyle(category)}>
+  {
+    variant !== 'note' && (
+      <a href={url} class="post-card-cover" tabindex="-1" aria-hidden="true">
+        <img
+          src={post.data.cover}
+          alt=""
+          width="800"
+          height="450"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </a>
+    )
+  }
+  <div class="post-card-body">
+    <div class="post-card-meta">
+      <CategoryBadge category={category} />
+      <time datetime={post.data.pubDate.toISOString()}>{formatDateDot(post.data.pubDate)}</time>
+    </div>
+    <h3 class="post-card-title">
+      <a href={url}>{post.data.title}</a>
+    </h3>
+    <p class="post-card-summary">{post.data.summary}</p>
+    <div class="post-card-foot">
+      <div class="post-card-foot-left">
+        <span class="post-card-tags">{post.data.tags.slice(0, variant === 'note' ? 1 : 2).map((tag) => `#${tag}`).join('  ')}</span>
+        <span class="post-card-dot" aria-hidden="true"></span>
+        <span>{stats.minutes} 分钟阅读</span>
+      </div>
+      <span class="post-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#121D36"/>
+      <stop offset="0.6" stop-color="#1D2F52"/>
+      <stop offset="1" stop-color="#2A3F66"/>
+    </linearGradient>
+    <mask id="moonCut">
+      <rect width="800" height="450" fill="#fff"/>
+      <circle cx="646" cy="112" r="66" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#night)"/>
+
+  <!-- orbit rings -->
+  <g fill="none" stroke="#F5EAD2">
+    <circle cx="612" cy="132" r="122" stroke-width="1" opacity="0.13"/>
+    <circle cx="612" cy="132" r="166" stroke-width="1" stroke-dasharray="2 9" opacity="0.18"/>
+  </g>
+
+  <!-- stars -->
+  <g fill="#F5EAD2">
+    <circle cx="80" cy="72" r="2.2" opacity="0.85"/>
+    <circle cx="160" cy="150" r="1.6" opacity="0.55"/>
+    <circle cx="242" cy="62" r="2" opacity="0.7"/>
+    <circle cx="316" cy="118" r="1.4" opacity="0.5"/>
+    <circle cx="392" cy="58" r="2.4" opacity="0.85"/>
+    <circle cx="450" cy="164" r="1.5" opacity="0.55"/>
+    <circle cx="498" cy="84" r="1.8" opacity="0.7"/>
+    <circle cx="724" cy="64" r="2" opacity="0.75"/>
+    <circle cx="760" cy="192" r="1.6" opacity="0.55"/>
+    <circle cx="686" cy="266" r="1.8" opacity="0.5"/>
+    <circle cx="118" cy="238" r="1.5" opacity="0.5"/>
+    <circle cx="286" cy="196" r="1.5" opacity="0.45"/>
+  </g>
+  <g stroke="#E9B45C" stroke-width="1.8" stroke-linecap="round" opacity="0.9">
+    <path d="M330 52V66M323 59H337"/>
+    <path d="M746 122V134M740 128H752"/>
+    <path d="M204 104V114M199 109H209"/>
+  </g>
+
+  <!-- crescent moon -->
+  <circle cx="612" cy="132" r="74" fill="#F5EAD2" mask="url(#moonCut)"/>
+  <circle cx="612" cy="132" r="74" fill="none" stroke="#F5EAD2" stroke-width="1" opacity="0.2"/>
+
+  <!-- shooting star -->
+  <path d="M356 96L414 112" stroke="#F5EAD2" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="356" cy="96" r="2" fill="#F5EAD2" opacity="0.8"/>
+
+  <!-- headline -->
+  <text x="54" y="110" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#F5EAD2">48 HOURS</text>
+  <text x="54" y="172" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-style="italic" fill="#E9B45C">offline</text>
+  <text x="56" y="210" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" letter-spacing="1" fill="#F5EAD2" opacity="0.8">关掉通知之后，时间变长了</text>
+  <path d="M56 228H136" stroke="#E9B45C" stroke-width="1.5"/>
+
+  <!-- hills -->
+  <path d="M0 336C90 300 186 310 278 322C372 334 450 302 548 300C640 298 716 320 800 304V450H0Z" fill="#1D3052"/>
+  <path d="M0 388C92 356 176 348 260 360C346 372 406 388 486 378C578 366 676 346 800 362V450H0Z" fill="#0F1A30"/>
+
+  <!-- seated figure -->
+  <g transform="translate(196 292)" fill="#091223">
+    <circle cx="12" cy="9" r="11"/>
+    <path d="M0 26C12 18 28 20 34 30L40 46L55 48C61 49 61 56 53 57L31 58C23 68 20 78 20 92L-8 92C-8 70-4 44 0 26Z"/>
+    <path d="M22 40C34 38 44 42 52 50L60 56L54 62C44 56 32 54 22 56Z" opacity="0.92"/>
+  </g>
+  <g stroke="#0F1A30" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <path d="M160 360L156 346M168 358L170 344M176 357L182 345"/>
+    <path d="M286 374L282 360M294 374L296 358"/>
+  </g>
+
+  <!-- muted notification badge -->
+  <g transform="translate(668 346)">
+    <circle r="43" fill="#0B162A" stroke="#F5EAD2" stroke-opacity="0.45" stroke-width="1.3"/>
+    <path d="M-4 15C0 12 2 8 2 3V-3C2 -11 6 -16 12 -16C18 -16 22 -11 22 -3V3C22 8 24 12 28 15Z" transform="translate(-11 0)" fill="none" stroke="#F5EAD2" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M-3 19A5 5 0 0 0 7 19" transform="translate(-1 0)" fill="none" stroke="#F5EAD2" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-24 24L24 -24" stroke="#E98B58" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="668" y="414" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1.6" fill="#F5EAD2" opacity="0.55">NOTIFICATIONS OFF</text>
+
+  <!-- footer labels -->
+  <text x="54" y="432" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.2" fill="#F5EAD2" opacity="0.5">CLOVER NOTES · LIFE / 005</text>
+</svg>

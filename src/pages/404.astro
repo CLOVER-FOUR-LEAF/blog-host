@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/pages.css';
+import { categories } from '../data/categories';
+import { getCategoryUrl } from '../lib/posts';
+import CloverMark from '../components/CloverMark.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="页面走丢了"
+  description="你访问的页面不存在，或者已经被移动到了别处。回到首页，或者随便读一篇文章吧。"
+  noindex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container not-found-inner">
+      <div class="not-found-art" aria-hidden="true">
+        <span class="not-found-code">4</span>
+        <CloverMark variant="emblem" size={130} />
+        <span class="not-found-code">4</span>
+      </div>
+
+      <p class="eyebrow">PAGE NOT FOUND · 404</p>
+      <h1 id="not-found-title">这条小路暂时没有通向任何地方</h1>
+      <p class="not-found-desc">
+        你访问的页面可能被移动、删除，或者链接里藏了一个小小的拼写错误。
+        不如回到首页，或者随便挑一篇文章读读——也许会有意外的收获。
+      </p>
+
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">回到首页 <Icon name="arrow-right" size={18} /></a>
+        <a href="/posts/" class="btn btn-outline">浏览全部文章</a>
+      </div>
+
+      <div class="not-found-links">
+        <span>或者从这里开始：</span>
+        {categories.map((category) => <a href={getCategoryUrl(category.id)}>{category.name}</a>)}
+        <a href="/tags/">全部标签</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

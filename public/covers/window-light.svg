@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8E9C8"/>
+      <stop offset="0.65" stop-color="#EFCB94"/>
+      <stop offset="1" stop-color="#DCA968"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M392 420V233A157 157 0 0 1 706 233V420Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="450" fill="#1E3B3A"/>
+
+  <!-- subtle wall texture -->
+  <g stroke="#F5EBD7" stroke-width="1" opacity="0.045">
+    <path d="M52 0V450M100 0V450M148 0V450M196 0V450M244 0V450M292 0V450M340 0V450"/>
+  </g>
+
+  <!-- film border -->
+  <rect x="20" y="20" width="760" height="410" rx="8" fill="none" stroke="#F5EBD7" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- film perforations -->
+  <g fill="#F5EBD7" opacity="0.24">
+    <rect x="752" y="56" width="12" height="20" rx="4"/>
+    <rect x="752" y="110" width="12" height="20" rx="4"/>
+    <rect x="752" y="164" width="12" height="20" rx="4"/>
+    <rect x="752" y="218" width="12" height="20" rx="4"/>
+    <rect x="752" y="272" width="12" height="20" rx="4"/>
+    <rect x="752" y="326" width="12" height="20" rx="4"/>
+    <rect x="752" y="380" width="12" height="20" rx="4"/>
+  </g>
+
+  <!-- top label -->
+  <text x="52" y="58" font-family="'Courier New', Courier, monospace" font-size="12" font-weight="700" letter-spacing="2.4" fill="#E9B45C">FILM NOTES · 006</text>
+  <path d="M52 74H126" stroke="#E9B45C" stroke-width="1.5"/>
+
+  <!-- window with morning light -->
+  <g clip-path="url(#archClip)">
+    <rect x="392" y="72" width="314" height="348" fill="url(#morning)"/>
+    <circle cx="468" cy="152" r="96" fill="#FBF2DC" opacity="0.45"/>
+
+    <!-- foliage -->
+    <g>
+      <circle cx="462" cy="210" r="54" fill="#3B6B4F"/>
+      <circle cx="532" cy="170" r="64" fill="#4F7F5E"/>
+      <circle cx="614" cy="184" r="58" fill="#3F7054"/>
+      <circle cx="662" cy="232" r="48" fill="#356247"/>
+      <circle cx="576" cy="226" r="60" fill="#5E8F69"/>
+      <circle cx="438" cy="268" r="42" fill="#4A7B5B"/>
+      <circle cx="502" cy="266" r="46" fill="#71A077"/>
+      <circle cx="686" cy="286" r="38" fill="#2E5A42"/>
+      <circle cx="644" cy="128" r="34" fill="#76A37C"/>
+      <circle cx="566" cy="120" r="38" fill="#8DB58B"/>
+      <circle cx="470" cy="148" r="30" fill="#6E9C76"/>
+      <circle cx="706" cy="180" r="26" fill="#4C7D5D"/>
+      <circle cx="408" cy="222" r="30" fill="#3F6F53"/>
+    </g>
+
+    <!-- branches & trunk -->
+    <g fill="none" stroke="#5B4330" stroke-linecap="round">
+      <path d="M560 420C548 384 552 352 546 326C542 306 552 288 550 262" stroke-width="18"/>
+      <path d="M552 322C526 300 500 284 474 268" stroke-width="8"/>
+      <path d="M550 296C578 276 604 258 632 234" stroke-width="8"/>
+      <path d="M550 268C534 242 520 220 508 190" stroke-width="7"/>
+      <path d="M560 334C590 322 614 308 642 292" stroke-width="6"/>
+    </g>
+
+    <!-- sunlit leaves / komorebi -->
+    <g fill="#F8E9C8">
+      <circle cx="492" cy="164" r="10" opacity="0.9"/>
+      <circle cx="530" cy="142" r="6" opacity="0.8"/>
+      <circle cx="590" cy="182" r="9" opacity="0.85"/>
+      <circle cx="632" cy="212" r="6" opacity="0.8"/>
+      <circle cx="454" cy="228" r="5" opacity="0.75"/>
+      <circle cx="516" cy="230" r="7" opacity="0.8"/>
+      <circle cx="666" cy="164" r="5" opacity="0.75"/>
+      <circle cx="556" cy="204" r="4" opacity="0.85"/>
+    </g>
+    <g fill="#EFCB94">
+      <circle cx="478" cy="196" r="5" opacity="0.9"/>
+      <circle cx="612" cy="244" r="6" opacity="0.85"/>
+      <circle cx="574" cy="156" r="4" opacity="0.85"/>
+    </g>
+
+    <!-- ground -->
+    <path d="M388 424V398C450 382 512 390 572 394C626 398 672 388 710 402V424Z" fill="#2C5140"/>
+    <path d="M388 424V406C452 394 520 402 584 404C640 406 684 400 710 410V424Z" fill="#244536"/>
+    <g stroke="#E9B45C" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      <path d="M420 398L416 382M428 397L432 384"/>
+      <path d="M664 398L660 384M672 399L678 386"/>
+    </g>
+
+    <!-- figure in the window -->
+    <g fill="#112625">
+      <path d="M524 424C528 394 542 378 562 378C584 378 596 394 600 424Z"/>
+      <circle cx="560" cy="360" r="16"/>
+      <path d="M541 355C544 342 568 340 578 349L590 352V357L541 357Z"/>
+      <path d="M544 377C552 384 574 384 586 376L590 390L540 390Z" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- window frame -->
+  <path d="M392 420V233A157 157 0 0 1 706 233V420" fill="none" stroke="#0F2727" stroke-width="12"/>
+  <rect x="376" y="418" width="346" height="12" rx="5" fill="#0F2727"/>
+
+  <!-- light motes outside window -->
+  <g fill="#F5EBD7">
+    <circle cx="736" cy="146" r="3" opacity="0.35"/>
+    <circle cx="368" cy="196" r="2.4" opacity="0.3"/>
+    <circle cx="354" cy="300" r="3" opacity="0.25"/>
+  </g>
+
+  <!-- title -->
+  <text x="50" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-style="italic" fill="#F5EBD7">Perfect</text>
+  <text x="50" y="222" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-style="italic" fill="#F5EBD7">Days</text>
+  <text x="53" y="262" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" letter-spacing="1" fill="#F5EBD7" opacity="0.82">在重复里打捞微光</text>
+  <path d="M53 284H120" stroke="#E9B45C" stroke-width="1.6"/>
+
+  <text x="52" y="398" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.4" fill="#F5EBD7" opacity="0.58">WIM WENDERS / 2023</text>
+  <text x="52" y="418" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1.2" fill="#F5EBD7" opacity="0.45">CLOVER NOTES · READING</text>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "name": "clover-notes-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "四叶集 — 一个简洁、自托管字体、可直接部署到 Cloudflare Pages 的 Astro 静态个人博客。",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource-variable/noto-sans-sc": "5.3.2",
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.3.0"
+  }
+}

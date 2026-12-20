@@ -1,0 +1,16 @@
+---
+import { getTagUrl } from '../lib/posts';
+
+interface Props {
+  tag: string;
+  count?: number;
+  class?: string;
+}
+
+const { tag, count, class: className = '' } = Astro.props;
+---
+
+<a href={getTagUrl(tag)} class:list={['tag-pill', className]}>
+  <span class="tag-hash" aria-hidden="true">#</span><span>{tag}</span>
+  {typeof count === 'number' && <span class="tag-count" aria-label={`${count} 篇文章`}>{count}</span>}
+</a>
